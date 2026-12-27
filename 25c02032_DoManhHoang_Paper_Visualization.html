@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trực Quan Hóa Bài Báo Khoa Học | Đỗ Mạnh Hoàng | 25c02032</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Segoe UI"', '"Segoe UI Web (West European)"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        ms: {
+                            blue: '#0078D4',
+                            blueHover: '#106EBE',
+                            blueActive: '#005A9E',
+                            blueLight: '#DEECF9',
+                            blueLighter: '#EFF6FC',
+                            bg: '#F3F2F1',
+                            bgLight: '#FAF9F8',
+                            border: '#EDEBE9',
+                            borderDark: '#D2D0CE',
+                            text: '#323130',
+                            textSec: '#605E5C',
+                            textTer: '#A19F9D',
+                            green: '#107C41',
+                            greenLight: '#DFF6DD',
+                            orange: '#D83B01',
+                            orangeLight: '#FDE7E9',
+                            purple: '#5C2D91',
+                            purpleLight: '#F0E6F7',
+                            teal: '#008272',
+                            tealLight: '#E0F2F1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F3F2F1;
+            color: #323130;
+            font-family: 'Segoe UI', 'Segoe UI Web (West European)', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+        /* Chuẩn Fluent UI Elevation */
+        .fluent-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EDEBE9;
+            border-radius: 4px;
+            box-shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .fluent-card:hover {
+            box-shadow: 0 3.2px 7.2px 0 rgba(0, 0, 0, 0.132), 0 0.6px 1.8px 0 rgba(0, 0, 0, 0.108);
+            border-color: #D2D0CE;
+        }
+        .fluent-btn-primary {
+            background-color: #0078D4;
+            color: #FFFFFF;
+            border-radius: 2px;
+            transition: background-color 0.15s ease;
+        }
+        .fluent-btn-primary:hover {
+            background-color: #106EBE;
+        }
+        .fluent-btn-primary:active {
+            background-color: #005A9E;
+        }
+        .fluent-btn-secondary {
+            background-color: #FFFFFF;
+            color: #323130;
+            border: 1px solid #8A8886;
+            border-radius: 2px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .fluent-btn-secondary:hover {
+            background-color: #F3F2F1;
+            border-color: #323130;
+        }
+        /* Active Ribbon Tab */
+        .ribbon-tab {
+            position: relative;
+            color: #605E5C;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.15s ease, background-color 0.15s ease;
+            border-radius: 2px;
+        }
+        .ribbon-tab:hover {
+            color: #323130;
+            background-color: #F3F2F1;
+        }
+        .ribbon-tab.active {
+            color: #0078D4;
+            font-weight: 600;
+        }
+        .ribbon-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            right: 10px;
+            height: 2.5px;
+            background-color: #0078D4;
+        }
+        /* Flip Card 3D phong cách Fluent UI */
+        .flip-card {
+            perspective: 1000px;
+            height: 210px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 4px;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Fluent Slider */
+        input[type=range].fluent-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #C8C6C4;
+            border-radius: 2px;
+            outline: none;
+        }
+        input[type=range].fluent-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type=range].fluent-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #EFF6FC;
+        }
+        input[type=range].fluent-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        /* Toggle Switch chuẩn Fluent UI */
+        .fluent-toggle {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .fluent-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .fluent-toggle-track {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #FFFFFF;
+            border: 1px solid #605E5C;
+            border-radius: 10px;
+            transition: .2s;
+        }
+        .fluent-toggle-track::before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #605E5C;
+            border-radius: 50%;
+            transition: .2s;
+        }
+        .fluent-toggle input:checked + .fluent-toggle-track {
+            background-color: #0078D4;
+            border-color: #0078D4;
+        }
+        .fluent-toggle input:checked + .fluent-toggle-track::before {
+            transform: translateX(20px);
+            background-color: #FFFFFF;
+        }
+        /* Thanh tiến trình đọc */
+        #reading-progress {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            height: 2px;
+            background-color: #0078D4;
+            z-index: 70;
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F3F2F1; }
+        ::-webkit-scrollbar-thumb { background: #C8C6C4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8A8886; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ================= 1. MICROSOFT 365 SUITE HEADER (APP BAR) ================= -->
+    <header class="fixed top-0 inset-x-0 z-50 h-12 bg-ms-blue text-white flex items-center justify-between px-3 sm:px-4 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+            <!-- Nút App Launcher (9 chấm đặc trưng Office 365) -->
+            <button id="app-launcher-btn" aria-label="App Launcher" class="w-10 h-10 -ml-1 flex items-center justify-center hover:bg-ms-blueHover active:bg-ms-blueActive transition rounded-sm shrink-0">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                    <circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="15" cy="3" r="1.5"/>
+                    <circle cx="3" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="9" r="1.5"/>
+                    <circle cx="3" cy="15" r="1.5"/><circle cx="9" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/>
+                </svg>
+            </button>
+            <a href="#hero" class="flex items-center gap-2 font-semibold text-[15px] tracking-tight truncate">
+                <span class="hidden sm:inline">Trực Quan Hóa Bài Báo Khoa Học</span>
+                <span class="sm:hidden">Trực Quan Hóa</span>
+                <span class="text-white/50 font-normal">|</span>
+                <span class="text-[13px] font-normal text-white/90 truncate">Đỗ Mạnh Hoàng | 25c02032</span>
+            </a>
+        </div>
+
+        <!-- Thanh tìm kiếm nhanh kiểu Microsoft 365 -->
+        <div class="hidden md:flex items-center bg-white/15 hover:bg-white/25 transition rounded-[2px] px-2.5 h-8 w-72 lg:w-96 border border-white/20">
+            <i class="fa-solid fa-magnifying-glass text-xs text-white/85 mr-2"></i>
+            <input id="global-search" type="text" placeholder="Tìm nhanh mã (vd: MGT, CUL, S06)..." class="bg-transparent text-xs text-white placeholder-white/80 focus:outline-none w-full">
+        </div>
+
+        <!-- Trạng thái bên phải -->
+        <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/15 px-2.5 py-1 rounded-[2px] border border-white/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                15 Case Studies
+            </span>
+            <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden w-9 h-9 flex items-center justify-center hover:bg-ms-blueHover rounded-sm">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Thanh tiến trình cuộn -->
+    <div id="reading-progress"></div>
+
+    <!-- ================= 2. RIBBON / COMMAND BAR PHỤ ================= -->
+    <nav class="fixed top-12 inset-x-0 z-40 bg-white border-b border-ms-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-11">
+            <div class="flex items-center gap-1" id="ribbon-nav">
+                <a href="#hero" class="ribbon-tab active" data-section="hero"><i class="fa-regular fa-compass mr-1.5"></i>Tổng quan</a>
+                <a href="#executive-summary" class="ribbon-tab" data-section="executive-summary"><i class="fa-regular fa-file-lines mr-1.5"></i>Tóm tắt</a>
+                <a href="#slr-pipeline" class="ribbon-tab" data-section="slr-pipeline"><i class="fa-solid fa-filter mr-1.5"></i>SLR Pipeline</a>
+                <a href="#coding-factors" class="ribbon-tab" data-section="coding-factors"><i class="fa-solid fa-tags mr-1.5"></i>19 Yếu tố</a>
+                <a href="#results" class="ribbon-tab" data-section="results"><i class="fa-solid fa-chart-column mr-1.5"></i>Phân tích & Biểu đồ</a>
+                <a href="#lab" class="ribbon-tab" data-section="lab"><i class="fa-solid fa-flask mr-1.5"></i>LSAT Risk Lab</a>
+                <a href="#recommendations" class="ribbon-tab" data-section="recommendations"><i class="fa-regular fa-lightbulb mr-1.5"></i>Khuyến nghị</a>
+            </div>
+            <div class="text-xs text-ms-textSec flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-ms-blue"></i>
+                <span>Das &amp; Gary (ASU)</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden fixed top-12 inset-x-0 z-40 bg-white border-b border-ms-borderDark shadow-md md:hidden py-2 px-3 space-y-1 text-sm">
+        <a href="#hero" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">Tổng quan & Bài toán</a>
+        <a href="#executive-summary" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">Tóm tắt bài báo & Các ý chính</a>
+        <a href="#slr-pipeline" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">SLR Pipeline & 15 Nghiên cứu</a>
+        <a href="#coding-factors" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">19 Yếu tố (Mã hóa lai)</a>
+        <a href="#results" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">Phân tích & Biểu đồ</a>
+        <a href="#lab" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">LSAT Risk Lab</a>
+        <a href="#recommendations" class="block px-3 py-2 rounded-[2px] text-ms-text hover:bg-ms-bg font-medium">Hạn chế & Khuyến nghị</a>
+    </div>
+
+    <main class="pt-16 md:pt-28 pb-12">
+        <!-- ================= PHẦN 1: HERO & SCALING COMPLEXITY SIMULATOR ================= -->
+        <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+            <!-- SharePoint Modern Hero Banner -->
+            <div class="fluent-card overflow-hidden mb-6 border-t-4 border-t-ms-blue">
+                <div class="p-6 sm:p-8 lg:p-10 bg-gradient-to-r from-ms-blueLighter via-white to-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] text-xs font-semibold bg-ms-blueLight text-ms-blue border border-ms-blue/20">
+                            <i class="fa-solid fa-file-lines"></i> Systematic Literature Review
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] text-xs font-semibold bg-ms-greenLight text-ms-green border border-ms-green/20">
+                            ITNG 2024 • Springer (tr. 405–416)
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-bold text-ms-text leading-tight tracking-tight mb-3">
+                        Thách Thức &amp; Yếu Tố Thành Công trong Chuyển Đổi Agile Quy Mô Lớn (LSAT)
+                    </h1>
+                    <p class="text-sm sm:text-base text-ms-textSec max-w-4xl leading-relaxed mb-5">
+                        Trực quan hóa bài báo khoa học <em>"Challenges and Success Factors in Large Scale Agile Transformation—A Systematic Literature Review"</em> của <strong>Suddhasvatta Das &amp; Kevin Gary</strong> (School of Computing and Augmented Intelligence, Arizona State University).
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#slr-pipeline" class="fluent-btn-primary px-5 py-2 text-sm font-semibold inline-flex items-center gap-2">
+                            <i class="fa-solid fa-play text-xs"></i> Khám phá SLR Pipeline
+                        </a>
+                        <a href="#results" class="fluent-btn-secondary px-5 py-2 text-sm font-semibold inline-flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-ms-blue"></i> Xem Biểu đồ &amp; Kết quả
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid: Bài toán + 3 RQ (Trái) & Scaling Complexity Simulator (Phải) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    <div class="fluent-card p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h2 class="text-lg font-semibold text-ms-text">Bài toán &amp; Động lực nghiên cứu</h2>
+                        </div>
+                        <p class="text-sm text-ms-textSec leading-relaxed mb-4">
+                            <strong>Agile Software Development (ASD)</strong> vốn được thiết kế và rất thành công cho các <strong>nhóm nhỏ</strong>. Khi doanh nghiệp mở rộng sang <strong>quy mô lớn (LSAT)</strong> với nhiều nhóm phân tán địa lý, Agile vận hành rất khác: kênh giao tiếp bùng nổ, khó đồng bộ liên nhóm và đòi hỏi sự liên kết chiến lược toàn tổ chức.
+                        </p>
+                        <div class="bg-ms-bgLight border-l-4 border-l-ms-blue px-4 py-3 text-xs sm:text-sm text-ms-text">
+                            <strong>Trọng tâm nghiên cứu:</strong> Những thách thức và yếu tố thành công của quá trình chuyển đổi Agile quy mô lớn là gì?
+                        </div>
+                    </div>
+
+                    <!-- 3 Câu hỏi nghiên cứu -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+                        <div class="fluent-card p-4 border-t-2 border-t-ms-blue">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-ms-blue mb-1.5">RQ Chính</div>
+                            <p class="text-xs sm:text-sm font-semibold text-ms-text leading-snug">Các thách thức và yếu tố thành công của LSAT là gì?</p>
+                        </div>
+                        <div class="fluent-card p-4 border-t-2 border-t-ms-teal">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-ms-teal mb-1.5">Corollary 1</div>
+                            <p class="text-xs sm:text-sm font-semibold text-ms-text leading-snug">Các yếu tố này có tương đồng giữa các ngành (LOBs) khác nhau?</p>
+                        </div>
+                        <div class="fluent-card p-4 border-t-2 border-t-ms-purple">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-ms-purple mb-1.5">Corollary 2</div>
+                            <p class="text-xs sm:text-sm font-semibold text-ms-text leading-snug">Có khác biệt giữa tổ chức dùng Framework (SAFe/Spotify) và Ad-Hoc?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scaling Complexity Simulator -->
+                <div class="lg:col-span-5 fluent-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="text-base font-semibold text-ms-text flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-ms-blue"></i>
+                                Scaling Complexity Simulator
+                            </h3>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-[2px] bg-ms-blueLight text-ms-blue">Tương tác</span>
+                        </div>
+                        <p class="text-xs text-ms-textSec mb-4">
+                            Kéo thanh trượt để mô phỏng số kênh giao tiếp tăng theo công thức <code class="bg-ms-bg px-1.5 py-0.5 rounded text-ms-blue font-semibold">n(n−1)/2</code> khi mở rộng số nhóm Agile.
+                        </p>
+
+                        <div class="bg-ms-bgLight border border-ms-border rounded-[4px] p-3.5 mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="team-slider" class="text-xs font-semibold text-ms-text">Số lượng nhóm Agile (<span class="text-ms-blue">n</span>):</label>
+                                <span id="team-count-display" class="text-base font-bold text-ms-blue">4 nhóm</span>
+                            </div>
+                            <input type="range" id="team-slider" min="1" max="12" value="4" class="fluent-slider w-full">
+                            <div class="flex justify-between text-[11px] text-ms-textSec mt-1.5">
+                                <span>1 nhóm</span>
+                                <span>6 nhóm</span>
+                                <span>12 nhóm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-ms-bgLight border border-ms-border rounded-[4px] p-2 flex items-center justify-center">
+                        <svg id="network-svg" viewBox="0 0 280 185" class="w-full h-44"></svg>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <div class="bg-ms-bgLight border border-ms-border rounded-[4px] p-2.5 text-center">
+                            <div class="text-[11px] text-ms-textSec">Kênh giao tiếp</div>
+                            <div id="channel-count-display" class="text-2xl font-bold text-ms-blue">6</div>
+                        </div>
+                        <div class="bg-ms-bgLight border border-ms-border rounded-[4px] p-2.5 text-center">
+                            <div class="text-[11px] text-ms-textSec">Mức độ phức tạp</div>
+                            <div id="complexity-badge" class="text-sm font-bold text-ms-green mt-1.5">Quản lý dễ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PHẦN MỚI: TÓM TẮT BÀI BÁO & CÁC Ý CHÍNH (EXECUTIVE SUMMARY) ================= -->
+        <section id="executive-summary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-ms-blue">Executive Summary</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-ms-text mt-0.5">Tóm tắt bài báo &amp; Các ý chính</h2>
+                    <p class="text-sm text-ms-textSec mt-1 max-w-3xl">
+                        Bản tóm lược nhanh những phát hiện quan trọng nhất từ nghiên cứu <em>SLR</em> của <strong>Das &amp; Gary (ITNG 2024)</strong> giúp bạn nắm trọn bức tranh tổng thể chỉ trong 1 phút.
+                    </p>
+                </div>
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-ms-blue bg-ms-blueLighter border border-ms-blue/20 px-3 py-1.5 rounded-[2px] self-start md:self-auto">
+                    <i class="fa-solid fa-clock"></i> Đọc nhanh • 5 trụ cột chính
+                </div>
+            </div>
+
+            <!-- Grid 5 Fluent Cards chuẩn màu Office 365 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+                <!-- 1. Mục tiêu & Phạm vi (Blue #0078D4) -->
+                <div class="fluent-card p-5 border-t-4 border-t-ms-blue lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-[4px] bg-ms-blueLight text-ms-blue flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-ms-text">1. Mục tiêu &amp; Phạm vi</h3>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-[2px] bg-ms-blueLight text-ms-blue">SLR</span>
+                        </div>
+                        <p class="text-sm text-ms-textSec leading-relaxed">
+                            Thực hiện <strong>Tổng quan tài liệu có hệ thống (SLR)</strong> trên <strong>15 nghiên cứu tình huống (S01–S15)</strong> lọc từ <strong>1.144 bài báo</strong> trong 10 năm qua tại nhiều lĩnh vực (Tài chính, Viễn thông, Sản xuất, Quốc phòng, Ô tô, Năng lượng, Khu vực công...).
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-ms-border text-xs text-ms-text">
+                        <i class="fa-solid fa-code text-ms-blue mr-1.5"></i>Tập trung vào các <strong>bộ phận phát triển phần mềm</strong> khi mở rộng quy mô Agile (LSAT).
+                    </div>
+                </div>
+
+                <!-- 2. Phát hiện cốt lõi — Tính hai mặt (OneNote Purple #5C2D91) -->
+                <div class="fluent-card p-5 border-t-4 border-t-ms-purple lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-[4px] bg-ms-purpleLight text-ms-purple flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-circle-half-stroke"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-ms-text">2. Phát hiện cốt lõi</h3>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-[2px] bg-ms-purpleLight text-ms-purple">Duality</span>
+                        </div>
+                        <p class="text-sm text-ms-textSec leading-relaxed">
+                            Quá trình mã hóa lai rút gọn từ <strong>39 mã ban đầu</strong> xuống còn <strong>19 mã (Table 3)</strong>. Đáng chú ý, gần <strong>80% yếu tố mang tính hai mặt</strong>: vừa là <em>thách thức</em> nếu làm kém, vừa là <em>yếu tố thành công</em> nếu làm tốt.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-ms-border flex items-center justify-between text-xs font-semibold">
+                        <span class="text-ms-purple">39 mã &rarr; 28 mã &rarr; 19 mã</span>
+                        <span class="text-ms-textSec">9 mã hai mặt</span>
+                    </div>
+                </div>
+
+                <!-- 3. Top 5 yếu tố quyết định (Green #107C41) -->
+                <div class="fluent-card p-5 border-t-4 border-t-ms-green md:col-span-2 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-[4px] bg-ms-greenLight text-ms-green flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-ms-text">3. Top 5 yếu tố quyết định</h3>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-[2px] bg-ms-greenLight text-ms-green">Fig. 2</span>
+                        </div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-ms-textSec">
+                            <li class="flex justify-between"><span>Hỗ trợ từ lãnh đạo (<code class="font-bold text-ms-green">MGT</code>)</span><strong class="text-ms-text">16.3%</strong></li>
+                            <li class="flex justify-between"><span>Đầu tư đào tạo / hạ tầng (<code class="font-bold text-ms-green">IVS</code>)</span><strong class="text-ms-text">14.0%</strong></li>
+                            <li class="flex justify-between"><span>Phối hợp &amp; giao tiếp (<code class="font-bold text-ms-green">CCC</code>)</span><strong class="text-ms-text">12.8%</strong></li>
+                            <li class="flex justify-between"><span>Văn hóa tổ chức (<code class="font-bold text-ms-green">CUL</code>)</span><strong class="text-ms-text">11.6%</strong></li>
+                            <li class="flex justify-between"><span>Tầm nhìn mục tiêu lớn (<code class="font-bold text-ms-green">BIG</code>)</span><strong class="text-ms-text">11.6%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. So sánh Framework vs Ad-Hoc (Red #D83B01) -->
+                <div class="fluent-card p-5 border-t-4 border-t-ms-orange lg:col-span-3 flex flex-col justify-between bg-gradient-to-br from-ms-orangeLight/25 to-white">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-scale-unbalanced"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-ms-text">4. So sánh Framework vs Ad-Hoc</h3>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-[2px] bg-ms-orangeLight text-ms-orange">Corollary 2</span>
+                        </div>
+                        <p class="text-sm text-ms-textSec leading-relaxed mb-3">
+                            Các yếu tố cốt lõi là giống nhau bất kể có dùng framework (SAFe, Spotify) hay không. Tuy nhiên, các tổ chức <strong>không dùng framework (Ad-Hoc)</strong> thường gặp thêm các rủi ro đặc thù:
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Chất lượng (QTY)</span>
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Tích hợp (INT)</span>
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Tuân thủ (CPL)</span>
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Nợ kỹ thuật (TDB)</span>
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Yêu cầu mơ hồ (REQ)</span>
+                            <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange">Vị trí địa lý (LOC)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Khuyến nghị thực tiễn (Teal #008272) -->
+                <div class="fluent-card p-5 border-t-4 border-t-ms-teal lg:col-span-3 flex flex-col justify-between bg-gradient-to-br from-ms-tealLight/30 to-white">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-[4px] bg-ms-tealLight text-ms-teal flex items-center justify-center shrink-0">
+                                    <i class="fa-regular fa-lightbulb"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-ms-text">5. Khuyến nghị thực tiễn</h3>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-[2px] bg-ms-tealLight text-ms-teal">Actionable</span>
+                        </div>
+                        <p class="text-sm text-ms-textSec leading-relaxed">
+                            <strong>Không có công thức chung cho mọi doanh nghiệp (case-specific).</strong> Tổ chức cần:
+                        </p>
+                        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ms-text">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-ms-teal mt-1 shrink-0"></i><span>Tùy chỉnh Agile linh hoạt theo đặc thù từng ngành (<strong>LOB</strong>).</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-ms-teal mt-1 shrink-0"></i><span>Đầu tư mạnh vào <strong>đào tạo &amp; quản trị tri thức</strong>.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-ms-teal mt-1 shrink-0"></i><span>Mở rộng tư duy Agile ra ngoài bộ phận kỹ thuật (<strong>Nhân sự, Tài chính...</strong>).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PHẦN 2: SLR PIPELINE & 15 NGHIÊN CỨU ================= -->
+        <section id="slr-pipeline" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-ms-blue">Phương pháp nghiên cứu</span>
+                    <h2 class="text-2xl font-bold text-ms-text mt-0.5">Quy trình Lọc bài báo (SLR Pipeline)</h2>
+                </div>
+                <div class="fluent-card px-4 py-2.5 text-xs max-w-md border-l-4 border-l-ms-teal">
+                    <span class="text-ms-teal font-bold"><i class="fa-solid fa-scale-balanced mr-1"></i>SLR vs SMS:</span>
+                    <span class="text-ms-textSec"> Khác với <em>SMS</em> chỉ phân loại tổng quan, <strong>SLR</strong> tập trung tổng hợp và đánh giá độ mạnh bằng chứng để phân tích sâu sự tương tác giữa các yếu tố.</span>
+                </div>
+            </div>
+
+            <!-- Stepper 5 bước -->
+            <div class="fluent-card p-5 sm:p-6 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <p class="text-sm text-ms-textSec">
+                        Chọn từng bước để xem quá trình sàng lọc từ <strong class="text-ms-text">1.144 nghiên cứu</strong> xuống <strong class="text-ms-blue">15 nghiên cứu</strong>:
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <button id="slr-prev-btn" class="fluent-btn-secondary px-3 py-1.5 text-xs font-semibold disabled:opacity-40">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Trước
+                        </button>
+                        <button id="slr-next-btn" class="fluent-btn-primary px-3 py-1.5 text-xs font-semibold disabled:opacity-40">
+                            Tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5" id="slr-steps-nav">
+                    <!-- JS render -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-ms-bgLight border border-ms-border rounded-[4px] p-5">
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span id="slr-step-badge" class="px-2 py-0.5 rounded-[2px] bg-ms-blueLight text-ms-blue text-xs font-bold">Bước 1 / 5</span>
+                            <h3 id="slr-step-title" class="text-lg font-bold text-ms-text">Quét cơ sở dữ liệu (Database Scan)</h3>
+                        </div>
+                        <p id="slr-step-desc" class="text-sm text-ms-textSec leading-relaxed mb-4"></p>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-ms-textSec">Số lượng nghiên cứu còn lại</span>
+                                <span id="slr-step-count-label" class="font-bold text-ms-blue">1.144 / 1.144 (100%)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-ms-borderDark/60 rounded-[2px] overflow-hidden">
+                                <div id="slr-progress-bar" class="h-full bg-ms-blue transition-all duration-500" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-white border border-ms-border rounded-[4px] p-4">
+                        <div class="text-xs font-semibold text-ms-text mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-database text-ms-teal"></i>
+                            Phân bố 6 cơ sở dữ liệu (Table 1)
+                        </div>
+                        <div class="h-44 relative">
+                            <canvas id="dbChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng 15 nghiên cứu (SharePoint List View) -->
+            <div class="fluent-card p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-ms-text">Danh sách 15 Nghiên cứu chính (S01–S15)</h3>
+                        <p class="text-xs text-ms-textSec mt-0.5">Dữ liệu trích xuất từ Table 2. Lọc theo Lĩnh vực (LOB) hoặc Framework áp dụng.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="study-lob-filter" class="bg-white border border-ms-borderDark rounded-[2px] px-3 py-1.5 text-xs text-ms-text focus:outline-none focus:border-ms-blue">
+                            <option value="ALL">Tất cả lĩnh vực (LOB)</option>
+                            <option value="Finance">Tài chính (Finance)</option>
+                            <option value="Telecom">Viễn thông (Telecom)</option>
+                            <option value="Public sector">Khu vực công (Public sector)</option>
+                            <option value="Defense">Quốc phòng (Defense)</option>
+                            <option value="Automobile">Ô tô (Automobile)</option>
+                            <option value="Manufacturing">Sản xuất (Manufacturing)</option>
+                            <option value="Energy">Năng lượng (Energy)</option>
+                            <option value="Unknown">Không rõ (Unknown)</option>
+                        </select>
+                        <div class="flex rounded-[2px] overflow-hidden border border-ms-borderDark bg-white text-xs font-semibold" id="study-fw-filters">
+                            <button data-fw="ALL" class="px-3 py-1.5 bg-ms-blue text-white transition">Tất cả</button>
+                            <button data-fw="SAFe" class="px-3 py-1.5 text-ms-text hover:bg-ms-bg transition border-l border-ms-border">SAFe</button>
+                            <button data-fw="Spotify" class="px-3 py-1.5 text-ms-text hover:bg-ms-bg transition border-l border-ms-border">Spotify</button>
+                            <button data-fw="Ad-Hoc" class="px-3 py-1.5 text-ms-text hover:bg-ms-bg transition border-l border-ms-border">Ad-Hoc</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-ms-border rounded-[2px]">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-ms-bgLight border-b border-ms-border text-ms-textSec text-xs font-semibold">
+                                <th class="py-2.5 px-4">Mã</th>
+                                <th class="py-2.5 px-4">Lĩnh vực kinh doanh (Line of Business)</th>
+                                <th class="py-2.5 px-4">Framework áp dụng</th>
+                                <th class="py-2.5 px-4 text-right">Năm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studies-table-body" class="divide-y divide-ms-border bg-white">
+                            <!-- JS render -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="studies-count-note" class="text-xs text-ms-textSec mt-3">Hiển thị 15 / 15 nghiên cứu.</div>
+            </div>
+        </section>
+
+        <!-- ================= PHẦN 3: MÃ HÓA LAI & 19 YẾU TỐ (FLIP CARDS) ================= -->
+        <section id="coding-factors" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-ms-purple">Phân tích nội dung (Content Analysis)</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ms-text mt-1 mb-2">Cơ chế Mã hóa Lai &amp; 19 Yếu tố Cốt lõi</h2>
+                <p class="text-sm text-ms-textSec leading-relaxed">
+                    Kết hợp <strong>mã hóa diễn dịch</strong> và <strong>quy nạp</strong>, nhóm tác giả phát hiện gần <strong>80% yếu tố mang tính hai mặt (Duality)</strong>: làm tốt sẽ là Thành công (<span class="text-ms-green font-semibold">Green</span>), làm kém sẽ thành Thách thức (<span class="text-ms-orange font-semibold">Red</span>).
+                </p>
+            </div>
+
+            <!-- Sơ đồ 39 -> 28 -> 19 -->
+            <div class="grid grid-cols-1 md:grid-cols-5 items-center gap-3 mb-8">
+                <div class="fluent-card p-4 text-center border-t-2 border-t-ms-borderDark">
+                    <div class="text-[11px] font-semibold text-ms-textSec uppercase">Vòng 1: Ban đầu</div>
+                    <div class="text-3xl font-bold text-ms-text mt-1">39 mã</div>
+                    <div class="text-xs mt-1"><span class="text-ms-orange font-semibold">20 thách thức</span> • <span class="text-ms-green font-semibold">19 thành công</span></div>
+                </div>
+                <div class="hidden md:flex justify-center text-ms-blue text-xl"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="fluent-card p-4 text-center border-t-2 border-t-ms-blue">
+                    <div class="text-[11px] font-semibold text-ms-blue uppercase">Vòng 2: Gộp trùng lặp</div>
+                    <div class="text-3xl font-bold text-ms-text mt-1">28 mã</div>
+                    <div class="text-xs mt-1"><span class="text-ms-orange font-semibold">17 thách thức</span> • <span class="text-ms-green font-semibold">11 thành công</span></div>
+                </div>
+                <div class="hidden md:flex justify-center text-ms-blue text-xl"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="fluent-card p-4 text-center border-t-2 border-t-ms-purple bg-ms-purpleLight/30">
+                    <div class="text-[11px] font-semibold text-ms-purple uppercase">Cuối cùng: Gộp hai mặt</div>
+                    <div class="text-3xl font-bold text-ms-purple mt-1">19 mã</div>
+                    <div class="text-xs text-ms-textSec mt-1">9 Hai mặt • 2 Thành công • 8 Thách thức</div>
+                </div>
+            </div>
+
+            <!-- Bộ lọc 19 mã -->
+            <div class="flex flex-wrap justify-center gap-2 mb-5" id="factor-filters">
+                <button data-group="ALL" class="px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-ms-blue text-white transition">Tất cả (19)</button>
+                <button data-group="DUAL" class="px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-white border border-ms-borderDark text-ms-purple hover:bg-ms-purpleLight/40 transition">
+                    <i class="fa-solid fa-circle-half-stroke mr-1"></i> Tính hai mặt (9)
+                </button>
+                <button data-group="SUCCESS" class="px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-white border border-ms-borderDark text-ms-green hover:bg-ms-greenLight/50 transition">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Chỉ Thành công (2)
+                </button>
+                <button data-group="CHALLENGE" class="px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-white border border-ms-borderDark text-ms-orange hover:bg-ms-orangeLight/50 transition">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Chỉ Thách thức (8)
+                </button>
+            </div>
+            <p class="text-center text-xs text-ms-textSec mb-5"><i class="fa-solid fa-hand-pointer mr-1 text-ms-blue"></i>Di chuột hoặc chạm vào từng thẻ để lật xem mô tả gốc (Table 3).</p>
+
+            <!-- Grid 19 Flip Cards -->
+            <div id="factors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- JS render -->
+            </div>
+        </section>
+
+        <!-- ================= PHẦN 4: PHÂN TÍCH & BIỂU ĐỒ ================= -->
+        <section id="results" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-ms-blue">Phát hiện thực nghiệm</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ms-text mt-1 mb-2">Trực quan hóa Kết quả &amp; So sánh Framework</h2>
+                <p class="text-sm text-ms-textSec">
+                    <strong>8 nghiên cứu (53%, S08–S15)</strong> báo cáo yếu tố thành công, <strong>9 nghiên cứu (60%, S01–S07, S13, S14)</strong> báo cáo thách thức. Hai nghiên cứu S13 &amp; S14 báo cáo cả hai khía cạnh.
+                </p>
+            </div>
+
+            <!-- Top 5 KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+                <div class="fluent-card p-4 border-l-4 border-l-ms-blue">
+                    <div class="flex justify-between items-center"><span class="font-bold text-ms-text">MGT</span><span class="text-[11px] font-bold text-ms-blue bg-ms-blueLight px-1.5 py-0.5 rounded-[2px]">16.3%</span></div>
+                    <div class="text-2xl font-bold text-ms-text mt-1">14 lần</div>
+                    <div class="text-[11px] text-ms-textSec">Hỗ trợ Lãnh đạo</div>
+                </div>
+                <div class="fluent-card p-4 border-l-4 border-l-ms-teal">
+                    <div class="flex justify-between items-center"><span class="font-bold text-ms-text">IVS</span><span class="text-[11px] font-bold text-ms-teal bg-ms-tealLight px-1.5 py-0.5 rounded-[2px]">14.0%</span></div>
+                    <div class="text-2xl font-bold text-ms-text mt-1">12 lần</div>
+                    <div class="text-[11px] text-ms-textSec">Đào tạo &amp; Hạ tầng</div>
+                </div>
+                <div class="fluent-card p-4 border-l-4 border-l-ms-purple">
+                    <div class="flex justify-between items-center"><span class="font-bold text-ms-text">CCC</span><span class="text-[11px] font-bold text-ms-purple bg-ms-purpleLight px-1.5 py-0.5 rounded-[2px]">12.8%</span></div>
+                    <div class="text-2xl font-bold text-ms-text mt-1">11 lần</div>
+                    <div class="text-[11px] text-ms-textSec">Giao tiếp &amp; Phối hợp</div>
+                </div>
+                <div class="fluent-card p-4 border-l-4 border-l-ms-green">
+                    <div class="flex justify-between items-center"><span class="font-bold text-ms-text">CUL</span><span class="text-[11px] font-bold text-ms-green bg-ms-greenLight px-1.5 py-0.5 rounded-[2px]">11.6%</span></div>
+                    <div class="text-2xl font-bold text-ms-text mt-1">10 lần</div>
+                    <div class="text-[11px] text-ms-textSec">Văn hóa tổ chức</div>
+                </div>
+                <div class="fluent-card p-4 border-l-4 border-l-ms-orange col-span-2 sm:col-span-1">
+                    <div class="flex justify-between items-center"><span class="font-bold text-ms-text">BIG</span><span class="text-[11px] font-bold text-ms-orange bg-ms-orangeLight px-1.5 py-0.5 rounded-[2px]">11.6%</span></div>
+                    <div class="text-2xl font-bold text-ms-text mt-1">10 lần</div>
+                    <div class="text-[11px] text-ms-textSec">Tầm nhìn kinh doanh</div>
+                </div>
+            </div>
+
+            <!-- 2 Biểu đồ chính -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+                <div class="lg:col-span-5 fluent-card p-5 flex flex-col">
+                    <div class="mb-3">
+                        <h3 class="text-base font-bold text-ms-text">Tần suất xuất hiện 19 mã (Fig. 2)</h3>
+                        <p class="text-xs text-ms-textSec">Top 5 (MGT, IVS, CCC, CUL, BIG) chiếm hơn 66% tổng lượt xuất hiện.</p>
+                    </div>
+                    <div class="flex-1 relative min-h-[340px]">
+                        <canvas id="freqChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 fluent-card p-5 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-ms-text">Framework vs Ad-Hoc (Corollary 2, Fig. 4)</h3>
+                            <p class="text-xs text-ms-textSec">So sánh số lần ghi nhận giữa có dùng FWs (SAFe/Spotify) và không dùng (No FWs).</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 text-[11px] font-semibold" id="fw-compare-filters">
+                            <button data-mode="ALL" class="px-2.5 py-1 rounded-[2px] bg-ms-blue text-white transition">Tất cả</button>
+                            <button data-mode="COMMON" class="px-2.5 py-1 rounded-[2px] bg-white border border-ms-borderDark text-ms-text hover:bg-ms-bg transition">Chung</button>
+                            <button data-mode="NO_FW_ONLY" class="px-2.5 py-1 rounded-[2px] bg-white border border-ms-borderDark text-ms-orange hover:bg-ms-orangeLight/50 transition">Chỉ No FWs</button>
+                            <button data-mode="FW_ONLY" class="px-2.5 py-1 rounded-[2px] bg-white border border-ms-borderDark text-ms-blue hover:bg-ms-blueLight/50 transition">Chỉ FWs</button>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative min-h-[340px]">
+                        <canvas id="fwCompareChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insight Corollary 1 -->
+            <div class="fluent-card p-5 border-l-4 border-l-ms-teal flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-11 h-11 rounded-[4px] bg-ms-tealLight text-ms-teal flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-industry"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-ms-text text-sm sm:text-base">Corollary 1: Yếu tố phổ quát đa ngành (LOBs)</h4>
+                    <p class="text-xs sm:text-sm text-ms-textSec mt-0.5 leading-relaxed">
+                        Bảy yếu tố cốt lõi — <strong>CUL, CCC, MGT, IVS, BIG, SCL và RSC</strong> — xuất hiện nhất quán trên <strong>hơn 5 lĩnh vực kinh doanh (LOBs)</strong> (Tài chính, Viễn thông, Quốc phòng, Khu vực công, Kỹ thuật hệ thống, Sản xuất, Ô tô, Năng lượng...). Các yếu tố còn lại mang tính đặc thù theo từng ngành và từng doanh nghiệp.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Insight Corollary 2: Phân tích chuyên sâu Framework vs Ad-Hoc -->
+            <div id="corollary-2" class="fluent-card p-6 mt-5 border-t-4 border-t-ms-purple">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-ms-border">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-[4px] bg-ms-purpleLight text-ms-purple flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-code-compare"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-ms-purple">Corollary 2 • Phân tích chuyên sâu (Fig. 4)</div>
+                            <h4 class="font-bold text-ms-text text-base sm:text-lg mt-0.5">
+                                Khác biệt giữa tổ chức dùng Framework (SAFe/Spotify) và Ad-Hoc (No FWs)
+                            </h4>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-ms-purpleLight text-ms-purple px-3 py-1 rounded-[2px] self-start sm:self-auto shrink-0">
+                        <i class="fa-solid fa-layer-group"></i> 5 FW vs. 10 Ad-Hoc
+                    </span>
+                </div>
+
+                <!-- 3 Cột phân tích chính -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                    <!-- Cột 1: Điểm chung -->
+                    <div class="bg-ms-bgLight border border-ms-border border-l-4 border-l-ms-teal rounded-[2px] p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-ms-text">1. Mẫu số chung (10 mã)</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-[2px] bg-ms-tealLight text-ms-teal">Cả 2 nhóm</span>
+                            </div>
+                            <p class="text-xs text-ms-textSec leading-relaxed mb-3">
+                                Bất kể có dùng framework hay không, các tổ chức đều đối mặt với cùng nhóm yếu tố nền tảng về con người, văn hóa và quản trị:
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">CUL</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">CCC</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">MGT</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">IVS</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">BIG</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">RSC</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">FBK</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">SCL</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">SLF</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-borderDark text-ms-text">PRG</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-ms-textSec mt-3 pt-2 border-t border-ms-border">
+                            <i class="fa-solid fa-check text-ms-teal mr-1"></i>Nguyên lý cốt lõi Agile vượt lên trên lựa chọn framework.
+                        </p>
+                    </div>
+
+                    <!-- Cột 2: Chỉ ở Ad-Hoc -->
+                    <div class="bg-ms-orangeLight/35 border border-ms-orange/20 border-l-4 border-l-ms-orange rounded-[2px] p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-ms-text">2. Rủi ro riêng Ad-Hoc (8 mã)</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-[2px] bg-ms-orangeLight text-ms-orange">Chỉ No FWs</span>
+                            </div>
+                            <p class="text-xs text-ms-textSec leading-relaxed mb-3">
+                                Thiếu cấu trúc và điểm kiểm soát chuẩn hóa làm phát sinh các thách thức kỹ thuật, quy trình và chi phí đặc thù:
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Chất lượng phần mềm">QTY</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Tích hợp hệ thống">INT</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Tuân thủ pháp lý">CPL</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Nợ kỹ thuật">TDB</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Tùy biến kém / Chọn sai FW">CST</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Khó thấy lợi ích tài chính">MON</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Yêu cầu mơ hồ">REQ</span>
+                                <span class="px-2 py-0.5 rounded-[2px] bg-white border border-ms-orange/30 text-ms-orange" title="Phân tán địa lý (Fig. 4 ghi nhận 1 FW / 1 No FW)">LOC*</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-ms-textSec mt-3 pt-2 border-t border-ms-orange/20">
+                            <i class="fa-solid fa-triangle-exclamation text-ms-orange mr-1"></i>Cần cơ chế kiểm soát chất lượng &amp; nợ kỹ thuật riêng.
+                        </p>
+                    </div>
+
+                    <!-- Cột 3: Chỉ ở Framework -->
+                    <div class="bg-ms-blueLighter border border-ms-blue/20 border-l-4 border-l-ms-blue rounded-[2px] p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-bold text-ms-text">3. Điểm riêng dùng FW (1 mã)</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-[2px] bg-ms-blueLight text-ms-blue">Chỉ FWs</span>
+                            </div>
+                            <p class="text-xs text-ms-textSec leading-relaxed mb-3">
+                                Chỉ được ghi nhận duy nhất trong môi trường áp dụng framework chuẩn hóa (SAFe/Spotify):
+                            </p>
+                            <div class="bg-white border border-ms-blue/25 rounded-[2px] p-2.5">
+                                <span class="text-xs font-bold text-ms-blue">DIV — Đa dạng nhân sự &amp; Thế hệ</span>
+                                <p class="text-[11px] text-ms-textSec mt-1 leading-relaxed">
+                                    Khoảng cách giữa quản lý lớn tuổi và đội ngũ kỹ sư trẻ; framework có cấu trúc giúp hệ thống hóa cách kết nối các góc nhìn đa dạng.
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-ms-textSec mt-3 pt-2 border-t border-ms-blue/20">
+                            <i class="fa-solid fa-shield-halved text-ms-blue mr-1"></i>Hỗ trợ đồng bộ tốt hơn nhưng vẫn cần tùy biến theo LOB.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bảng tóm tắt đối chiếu nhanh -->
+                <div class="overflow-x-auto border border-ms-border rounded-[2px]">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-ms-bgLight border-b border-ms-border text-ms-textSec text-xs font-semibold">
+                                <th class="py-2.5 px-4">Tiêu chí so sánh</th>
+                                <th class="py-2.5 px-4 text-ms-blue">Có Framework (SAFe / Spotify)</th>
+                                <th class="py-2.5 px-4 text-ms-orange">Không Framework (Ad-Hoc)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-ms-border bg-white text-xs">
+                            <tr class="hover:bg-ms-bgLight transition">
+                                <td class="py-2.5 px-4 font-semibold text-ms-text">Số lượng case study (Table 2)</td>
+                                <td class="py-2.5 px-4">5 nghiên cứu (S06, S09, S10, S11, S15)</td>
+                                <td class="py-2.5 px-4">10 nghiên cứu (S01–S05, S07, S08, S12–S14)</td>
+                            </tr>
+                            <tr class="hover:bg-ms-bgLight transition">
+                                <td class="py-2.5 px-4 font-semibold text-ms-text">Yếu tố nổi bật nhất (Fig. 4)</td>
+                                <td class="py-2.5 px-4">MGT (4), CUL/CCC/IVS/BIG/SCL (3)</td>
+                                <td class="py-2.5 px-4">CUL (9), IVS (9), CCC (8), MGT (6)</td>
+                            </tr>
+                            <tr class="hover:bg-ms-bgLight transition">
+                                <td class="py-2.5 px-4 font-semibold text-ms-text">Rủi ro kỹ thuật &amp; quy trình</td>
+                                <td class="py-2.5 px-4">Giảm thiểu nhờ checkpoint chuẩn hóa</td>
+                                <td class="py-2.5 px-4">Dễ phát sinh QTY, INT, CPL, TDB, REQ, CST</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-ms-textTer mt-2.5">
+                    *Lưu ý nhỏ từ bài báo gốc (Das &amp; Gary, 2024): Phần diễn giải văn bản liệt kê LOC trong nhóm chỉ xuất hiện ở No FWs, trong khi biểu đồ Fig. 4 ghi nhận LOC xuất hiện ở cả hai nhóm (1 FW, 1 No FW).
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= PHẦN 5: PHÒNG THÍ NGHIỆM LSAT RISK LAB ================= -->
+        <section id="lab" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-ms-teal">Mô phỏng tương tác</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ms-text mt-1 mb-2">Phòng thí nghiệm Chuyển đổi Agile (LSAT Risk Lab)</h2>
+                <p class="text-sm text-ms-textSec">
+                    Tùy chỉnh phương pháp và các yếu tố nền tảng để nhận dự báo rủi ro và khuyến nghị thực tiễn tức thì dựa trên dữ liệu Fig. 2 &amp; Fig. 4.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-5 fluent-card p-6 space-y-5">
+                    <h3 class="text-base font-bold text-ms-text flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-ms-blue"></i> Thiết lập kịch bản doanh nghiệp
+                    </h3>
+
+                    <div>
+                        <label class="text-xs font-semibold text-ms-textSec uppercase tracking-wider block mb-2">1. Phương pháp mở rộng</label>
+                        <div class="grid grid-cols-3 gap-2" id="lab-fw-selector">
+                            <button data-fw="SAFE" class="px-3 py-2.5 rounded-[2px] border-2 border-ms-blue bg-ms-blueLight text-ms-blue font-semibold text-xs transition text-center">
+                                <i class="fa-solid fa-shield-halved block text-sm mb-1"></i>SAFe
+                            </button>
+                            <button data-fw="SPOTIFY" class="px-3 py-2.5 rounded-[2px] border border-ms-borderDark bg-white text-ms-text font-semibold text-xs transition text-center hover:bg-ms-bg">
+                                <i class="fa-solid fa-users-gear block text-sm mb-1 text-ms-green"></i>Spotify
+                            </button>
+                            <button data-fw="ADHOC" class="px-3 py-2.5 rounded-[2px] border border-ms-borderDark bg-white text-ms-text font-semibold text-xs transition text-center hover:bg-ms-bg">
+                                <i class="fa-solid fa-shuffle block text-sm mb-1 text-ms-orange"></i>Ad-Hoc
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-xs font-semibold text-ms-textSec uppercase tracking-wider block mb-3">2. Bật/tắt 4 yếu tố nền tảng (Top 4)</label>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between p-3 bg-ms-bgLight border border-ms-border rounded-[2px]">
+                                <div>
+                                    <div class="text-sm font-semibold text-ms-text">Hỗ trợ Lãnh đạo (MGT)</div>
+                                    <div class="text-[11px] text-ms-textSec">Chiếm 16.3% lượt ghi nhận</div>
+                                </div>
+                                <label class="fluent-toggle"><input type="checkbox" id="toggle-mgt" checked><span class="fluent-toggle-track"></span></label>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-ms-bgLight border border-ms-border rounded-[2px]">
+                                <div>
+                                    <div class="text-sm font-semibold text-ms-text">Đào tạo &amp; Hạ tầng (IVS)</div>
+                                    <div class="text-[11px] text-ms-textSec">Chiếm 14.0% lượt ghi nhận</div>
+                                </div>
+                                <label class="fluent-toggle"><input type="checkbox" id="toggle-ivs" checked><span class="fluent-toggle-track"></span></label>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-ms-bgLight border border-ms-border rounded-[2px]">
+                                <div>
+                                    <div class="text-sm font-semibold text-ms-text">Giao tiếp &amp; Phối hợp (CCC)</div>
+                                    <div class="text-[11px] text-ms-textSec">Chiếm 12.8% lượt ghi nhận</div>
+                                </div>
+                                <label class="fluent-toggle"><input type="checkbox" id="toggle-ccc"><span class="fluent-toggle-track"></span></label>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-ms-bgLight border border-ms-border rounded-[2px]">
+                                <div>
+                                    <div class="text-sm font-semibold text-ms-text">Văn hóa thích ứng (CUL)</div>
+                                    <div class="text-[11px] text-ms-textSec">Chiếm 11.6% lượt ghi nhận</div>
+                                </div>
+                                <label class="fluent-toggle"><input type="checkbox" id="toggle-cul" checked><span class="fluent-toggle-track"></span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 fluent-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-ms-text">Báo cáo Dự báo Rủi ro LSAT</h3>
+                                <p class="text-xs text-ms-textSec">Tự động cập nhật theo kịch bản bạn thiết lập.</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-ms-textSec uppercase font-semibold">Chỉ số Sẵn sàng</div>
+                                <div id="lab-score" class="text-3xl font-bold text-ms-blue">78%</div>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-3 bg-ms-bg rounded-[2px] overflow-hidden mb-5 border border-ms-border">
+                            <div id="lab-score-bar" class="h-full bg-ms-blue transition-all duration-500" style="width: 78%;"></div>
+                        </div>
+
+                        <div id="lab-warnings" class="space-y-2.5">
+                            <!-- JS render -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PHẦN 6: HẠN CHẾ & KHUYẾN NGHỊ ================= -->
+        <section id="recommendations" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ms-borderDark">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-ms-orange">Thảo luận phê phán</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-ms-text mt-0.5 mb-4">4 Hạn chế của Nghiên cứu</h2>
+                    <div class="space-y-3">
+                        <div class="fluent-card p-4 flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0"><i class="fa-solid fa-eye text-sm"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-ms-text text-sm">Thiên kiến nhà nghiên cứu (Researcher Bias)</h4>
+                                <p class="text-xs text-ms-textSec mt-0.5">Quan điểm cá nhân về Agile có thể ảnh hưởng đến việc chọn bài báo và diễn giải dữ liệu.</p>
+                            </div>
+                        </div>
+                        <div class="fluent-card p-4 flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0"><i class="fa-solid fa-user-graduate text-sm"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-ms-text text-sm">Kinh nghiệm mã hóa</h4>
+                                <p class="text-xs text-ms-textSec mt-0.5">Mã hóa chính do nghiên cứu sinh tiến sĩ trẻ thực hiện dưới sự giám sát, có thể bỏ sót các sắc thái tinh tế.</p>
+                            </div>
+                        </div>
+                        <div class="fluent-card p-4 flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0"><i class="fa-solid fa-filter text-sm"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-ms-text text-sm">Giới hạn cắt ngưỡng tìm kiếm</h4>
+                                <p class="text-xs text-ms-textSec mt-0.5">Chỉ xét 10 trang đầu trên Google Scholar và ACM theo độ liên quan.</p>
+                            </div>
+                        </div>
+                        <div class="fluent-card p-4 flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-[4px] bg-ms-orangeLight text-ms-orange flex items-center justify-center shrink-0"><i class="fa-solid fa-building-shield text-sm"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-ms-text text-sm">Tính đặc thù của từng tổ chức</h4>
+                                <p class="text-xs text-ms-textSec mt-0.5">Cần thận trọng khi tổng quát hóa kết quả sang mọi doanh nghiệp khác nhau.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-ms-green">Ứng dụng thực tiễn</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-ms-text mt-0.5 mb-4">3 Khuyến nghị Cốt lõi</h2>
+                    <div class="space-y-3">
+                        <div class="fluent-card p-4 border-l-4 border-l-ms-green">
+                            <h4 class="font-bold text-ms-text text-sm mb-1">01. Tùy biến Agile theo từng lĩnh vực (LOB)</h4>
+                            <p class="text-xs text-ms-textSec leading-relaxed">Không áp dụng rập khuôn một mô hình cho mọi doanh nghiệp; hãy điều chỉnh quy trình để giải quyết đúng thách thức đặc thù của từng ngành.</p>
+                        </div>
+                        <div class="fluent-card p-4 border-l-4 border-l-ms-blue">
+                            <h4 class="font-bold text-ms-text text-sm mb-1">02. Đầu tư đào tạo &amp; Quản lý tri thức</h4>
+                            <p class="text-xs text-ms-textSec leading-relaxed">Thiết kế chương trình đào tạo phù hợp nhu cầu từng nhóm và xây dựng hệ thống chia sẻ bài học kinh nghiệm xuyên suốt quá trình chuyển đổi.</p>
+                        </div>
+                        <div class="fluent-card p-4 border-l-4 border-l-ms-purple">
+                            <h4 class="font-bold text-ms-text text-sm mb-1">03. Quản lý cân bằng yếu tố hai mặt</h4>
+                            <p class="text-xs text-ms-textSec leading-relaxed">Lan tỏa Agile ra ngoài bộ phận kỹ thuật (SCL — HR, Tài chính...) và đảm bảo mọi bên đều hiểu rõ mục tiêu kinh doanh lớn (BIG).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-ms-border py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 text-ms-blue font-semibold text-sm mb-2">
+                <i class="fa-solid fa-book-open"></i> Nguồn trích dẫn khoa học chuẩn
+            </div>
+            <p class="text-xs text-ms-textSec max-w-3xl mx-auto leading-relaxed">
+                Das, S., &amp; Gary, K. (2024). <em>Challenges and Success Factors in Large Scale Agile Transformation—A Systematic Literature Review.</em> In S. Latifi (Ed.), ITNG 2024: 21st International Conference on Information Technology-New Generations, Advances in Intelligent Systems and Computing 1456 (pp. 405–416). Springer.
+            </p>
+            <p class="text-[11px] text-ms-textTer mt-3">Trực Quan Hóa Bài Báo Khoa Học | Đỗ Mạnh Hoàng | 25c02032</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Thanh tiến trình đọc & Mobile Menu
+            window.addEventListener('scroll', () => {
+                const winScroll = document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                document.getElementById('reading-progress').style.width = scrolled + '%';
+            });
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+            // Highlight active Ribbon Tab khi click
+            const ribbonTabs = document.querySelectorAll('.ribbon-tab');
+            ribbonTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    ribbonTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                });
+            });
+
+            // Tìm kiếm nhanh trên thanh Suite Header (nhảy đến phần 19 yếu tố hoặc 15 nghiên cứu)
+            const globalSearch = document.getElementById('global-search');
+            if (globalSearch) {
+                globalSearch.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const q = globalSearch.value.trim().toUpperCase();
+                        if (!q) return;
+                        if (q.startsWith('S') && q.length <= 3) {
+                            document.getElementById('slr-pipeline').scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            document.getElementById('coding-factors').scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            }
+
+            // 2. Scaling Complexity Simulator (SVG Network)
+            const teamSlider = document.getElementById('team-slider');
+            const teamDisplay = document.getElementById('team-count-display');
+            const channelDisplay = document.getElementById('channel-count-display');
+            const complexityBadge = document.getElementById('complexity-badge');
+            const networkSvg = document.getElementById('network-svg');
+
+            function updateNetwork(n) {
+                const channels = (n * (n - 1)) / 2;
+                teamDisplay.textContent = `${n} nhóm`;
+                channelDisplay.textContent = channels;
+
+                if (channels <= 6) {
+                    complexityBadge.textContent = 'Quản lý dễ';
+                    complexityBadge.className = 'text-sm font-bold text-ms-green mt-1.5';
+                } else if (channels <= 21) {
+                    complexityBadge.textContent = 'Trung bình';
+                    complexityBadge.className = 'text-sm font-bold text-ms-blue mt-1.5';
+                } else if (channels <= 45) {
+                    complexityBadge.textContent = 'Phức tạp cao';
+                    complexityBadge.className = 'text-sm font-bold text-ms-purple mt-1.5';
+                } else {
+                    complexityBadge.textContent = 'Bùng nổ giao tiếp!';
+                    complexityBadge.className = 'text-sm font-bold text-ms-orange mt-1.5';
+                }
+
+                const cx = 140, cy = 92, rx = 92, ry = 66;
+                const nodes = [];
+                for (let i = 0; i < n; i++) {
+                    const angle = (2 * Math.PI * i) / n - Math.PI / 2;
+                    nodes.push({
+                        x: cx + (n === 1 ? 0 : rx * Math.cos(angle)),
+                        y: cy + (n === 1 ? 0 : ry * Math.sin(angle))
+                    });
+                }
+
+                let svgContent = '';
+                const lineOpacity = Math.max(0.22, 0.85 - n * 0.05);
+                const lineColor = channels > 21 ? '#D83B01' : '#0078D4';
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 1; j < n; j++) {
+                        svgContent += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="${lineColor}" stroke-opacity="${lineOpacity}" stroke-width="${n > 8 ? 1 : 1.5}" />`;
+                    }
+                }
+                nodes.forEach((node, idx) => {
+                    svgContent += `
+                        <circle cx="${node.x}" cy="${node.y}" r="11" fill="#FFFFFF" stroke="#0078D4" stroke-width="2" />
+                        <text x="${node.x}" y="${node.y + 4}" text-anchor="middle" fill="#323130" font-size="9" font-weight="700">T${idx + 1}</text>
+                    `;
+                });
+                networkSvg.innerHTML = svgContent;
+            }
+            teamSlider.addEventListener('input', (e) => updateNetwork(parseInt(e.target.value, 10)));
+            updateNetwork(4);
+
+            // 3. SLR Pipeline 5 bước
+            const slrSteps = [
+                { step: 1, short: 'Database Scan', title: 'Quét cơ sở dữ liệu (Database Scan)', count: 1144, desc: 'Tìm kiếm trên 6 CSDL (Google Scholar, ACM, IEEE, INSPEC, ScienceDirect, SpringerLink) trong 10 năm gần nhất với chuỗi từ khóa "scaled agile transformation software". Với Google Scholar và ACM, lấy tối đa 10 trang đầu theo độ liên quan.' },
+                { step: 2, short: 'Study Type', title: 'Lọc loại nghiên cứu (Study Type Scan)', count: 127, desc: 'Loại bỏ các bài báo lý thuyết không có dữ liệu thực nghiệm; chỉ giữ lại case studies, experience reports và surveys.' },
+                { step: 3, short: 'Duplicates', title: 'Loại bỏ trùng lặp (Duplicates Removed)', count: 60, desc: 'Rà soát và loại bỏ thủ công các bài báo bị lặp lại giữa nhiều cơ sở dữ liệu khác nhau.' },
+                { step: 4, short: 'Title & Abstract', title: 'Quét Tiêu đề & Tóm tắt (Title + Abstract)', count: 27, desc: 'Loại bỏ các bài không chứa điều kiện từ khóa ("large" OR "scale") AND "agile" AND "transformation" trong tiêu đề hoặc tóm tắt.' },
+                { step: 5, short: 'Full Text', title: 'Quét toàn văn (Full Text Scan)', count: 15, desc: 'Đọc toàn văn từng bài báo; loại bỏ các bài không báo cáo rõ thách thức hoặc yếu tố thành công. Kết quả cuối cùng thu được 15 nghiên cứu (S01–S15).' }
+            ];
+            let currentSlrIndex = 0;
+            const slrNav = document.getElementById('slr-steps-nav');
+            const slrPrevBtn = document.getElementById('slr-prev-btn');
+            const slrNextBtn = document.getElementById('slr-next-btn');
+
+            function renderSlrStep(index) {
+                currentSlrIndex = index;
+                const data = slrSteps[index];
+                const pct = ((data.count / 1144) * 100).toFixed(1);
+
+                document.getElementById('slr-step-badge').textContent = `Bước ${data.step} / 5`;
+                document.getElementById('slr-step-title').textContent = data.title;
+                document.getElementById('slr-step-desc').textContent = data.desc;
+                document.getElementById('slr-step-count-label').textContent = `${data.count.toLocaleString('vi-VN')} / 1.144 (${pct}%)`;
+                document.getElementById('slr-progress-bar').style.width = `${Math.max(4, (data.count / 1144) * 100)}%`;
+
+                slrPrevBtn.disabled = index === 0;
+                slrNextBtn.disabled = index === slrSteps.length - 1;
+
+                slrNav.innerHTML = slrSteps.map((s, i) => `
+                    <button onclick="window.selectSlrStep(${i})" class="p-3 rounded-[2px] border text-left transition ${i === index ? 'bg-ms-blueLight border-ms-blue text-ms-text' : i < index ? 'bg-white border-ms-teal/40 text-ms-text' : 'bg-white border-ms-border text-ms-textSec hover:bg-ms-bgLight'}">
+                        <div class="text-[10px] font-bold uppercase ${i === index ? 'text-ms-blue' : 'text-ms-textSec'}">Bước ${s.step}</div>
+                        <div class="text-xs font-semibold truncate">${s.short}</div>
+                        <div class="text-sm font-bold ${i === index ? 'text-ms-blue' : 'text-ms-text'} mt-0.5">${s.count}</div>
+                    </button>
+                `).join('');
+            }
+            window.selectSlrStep = renderSlrStep;
+            slrPrevBtn.addEventListener('click', () => { if (currentSlrIndex > 0) renderSlrStep(currentSlrIndex - 1); });
+            slrNextBtn.addEventListener('click', () => { if (currentSlrIndex < slrSteps.length - 1) renderSlrStep(currentSlrIndex + 1); });
+            renderSlrStep(0);
+
+            // Biểu đồ 6 CSDL (Table 1)
+            new Chart(document.getElementById('dbChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['SpringerLink', 'INSPEC', 'Science Direct', 'Google Scholar', 'ACM', 'IEEE'],
+                    datasets: [{
+                        label: 'Số lượng bài',
+                        data: [570, 237, 112, 100, 100, 25],
+                        backgroundColor: ['#0078D4', '#008272', '#5C2D91', '#107C41', '#2B88D8', '#D83B01'],
+                        borderRadius: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: '#EDEBE9' }, ticks: { color: '#605E5C', font: { size: 10 } } },
+                        y: { grid: { display: false }, ticks: { color: '#323130', font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // 4. Bảng 15 nghiên cứu (S01–S15)
+            const studies = [
+                { id: 'S01', lob: 'Finance, Insurance, Telecom', fw: 'Ad-Hoc', year: 2015 },
+                { id: 'S02', lob: 'Sys Eng, Finance, Public sector', fw: 'Ad-Hoc', year: 2017 },
+                { id: 'S03', lob: 'Telecom', fw: 'Ad-Hoc', year: 2018 },
+                { id: 'S04', lob: 'Finance, Retail', fw: 'Ad-Hoc', year: 2018 },
+                { id: 'S05', lob: 'Unknown', fw: 'Ad-Hoc', year: 2019 },
+                { id: 'S06', lob: 'Finance', fw: 'SAFe, Spotify', year: 2019 },
+                { id: 'S07', lob: 'Manufacturing', fw: 'Ad-Hoc', year: 2022 },
+                { id: 'S08', lob: 'Finance', fw: 'Ad-Hoc', year: 2018 },
+                { id: 'S09', lob: 'Defense', fw: 'SAFe', year: 2018 },
+                { id: 'S10', lob: 'Public sector', fw: 'Spotify', year: 2016 },
+                { id: 'S11', lob: 'Automobile', fw: 'SAFe', year: 2018 },
+                { id: 'S12', lob: 'Unknown', fw: 'Ad-Hoc', year: 2009 },
+                { id: 'S13', lob: 'Energy', fw: 'Ad-Hoc', year: 2020 },
+                { id: 'S14', lob: 'Unknown', fw: 'Ad-Hoc', year: 2017 },
+                { id: 'S15', lob: 'Finance', fw: 'SAFe', year: 2017 }
+            ];
+            let selectedFw = 'ALL';
+            const lobFilter = document.getElementById('study-lob-filter');
+            const fwBtns = document.querySelectorAll('#study-fw-filters button');
+
+            function renderStudies() {
+                const lob = lobFilter.value;
+                const filtered = studies.filter(s => {
+                    const matchLob = lob === 'ALL' || s.lob.toLowerCase().includes(lob.toLowerCase());
+                    const matchFw = selectedFw === 'ALL' || s.fw.includes(selectedFw);
+                    return matchLob && matchFw;
+                });
+
+                document.getElementById('studies-table-body').innerHTML = filtered.map(s => {
+                    const fwStyle = s.fw === 'Ad-Hoc'
+                        ? 'bg-ms-orangeLight text-ms-orange border-ms-orange/25'
+                        : 'bg-ms-blueLight text-ms-blue border-ms-blue/25';
+                    return `
+                        <tr class="hover:bg-ms-bgLight transition">
+                            <td class="py-2.5 px-4 font-bold text-ms-blue">${s.id}</td>
+                            <td class="py-2.5 px-4 text-ms-text">${s.lob}</td>
+                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-[2px] text-xs font-semibold border ${fwStyle}">${s.fw}</span></td>
+                            <td class="py-2.5 px-4 text-right text-ms-textSec">${s.year}</td>
+                        </tr>
+                    `;
+                }).join('');
+                document.getElementById('studies-count-note').textContent = `Hiển thị ${filtered.length} / 15 nghiên cứu.`;
+            }
+            lobFilter.addEventListener('change', renderStudies);
+            fwBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    fwBtns.forEach(b => { b.className = 'px-3 py-1.5 text-ms-text hover:bg-ms-bg transition border-l border-ms-border'; });
+                    btn.className = 'px-3 py-1.5 bg-ms-blue text-white transition';
+                    selectedFw = btn.dataset.fw;
+                    renderStudies();
+                });
+            });
+            renderStudies();
+
+            // 5. Danh sách 19 Yếu tố (Flip Cards)
+            const factors = [
+                { code: 'CUL', group: 'DUAL', freq: 10, vi: 'Văn hóa & Chống đối thay đổi', en: 'Employees resisting the organizational change. Not aligned to work in a New Culture/Way.' },
+                { code: 'CCC', group: 'DUAL', freq: 11, vi: 'Phối hợp, Cộng tác & Giao tiếp', en: 'Coordination, collaboration, communication between all stakeholders.' },
+                { code: 'MGT', group: 'DUAL', freq: 14, vi: 'Hỗ trợ từ Lãnh đạo & Quản lý', en: 'Management and leadership is unsupportive towards AT.' },
+                { code: 'LOC', group: 'DUAL', freq: 2, vi: 'Đội ngũ phân tán địa lý', en: 'Teams in multiple geographic location causes hindrance to AT.' },
+                { code: 'IVS', group: 'DUAL', freq: 12, vi: 'Đào tạo, Huấn luyện & Hạ tầng', en: 'Lack of training, knowledge (SME), coaching, investment on infrastructure and environment.' },
+                { code: 'BIG', group: 'DUAL', freq: 10, vi: 'Hiểu mục tiêu kinh doanh lớn', en: 'Understanding the bigger business goals of the project. Delivering an end-to-end solution.' },
+                { code: 'RSC', group: 'DUAL', freq: 5, vi: 'Quản lý nguồn lực hiệu quả', en: 'Proper management of existing resource. No shortage of resource.' },
+                { code: 'FBK', group: 'DUAL', freq: 3, vi: 'Cơ chế phản hồi & Thích ứng', en: 'Uses feedback to improve the AT process. The AT process is adaptive.' },
+                { code: 'SCL', group: 'DUAL', freq: 5, vi: 'Lan tỏa Agile ra ngoài kỹ thuật', en: 'Agile practices spread across other departments (HR, Finance etc.) - scale-out.' },
+                { code: 'SLF', group: 'SUCCESS', freq: 2, vi: 'Nhóm tự tổ chức & Tự quyết', en: 'Teams can self-organize, make decision for themselves.' },
+                { code: 'PRG', group: 'SUCCESS', freq: 2, vi: 'Thước đo tiến độ chuyển đổi', en: 'Good metrics in place to measure progress of AT.' },
+                { code: 'QTY', group: 'CHALLENGE', freq: 1, vi: 'Chất lượng phần mềm giảm sút', en: 'Software quality compromised as result of the AT.' },
+                { code: 'INT', group: 'CHALLENGE', freq: 1, vi: 'Rào cản tích hợp hệ thống', en: 'Integrating codes from different teams and/or systems causes barriers in AT.' },
+                { code: 'CPL', group: 'CHALLENGE', freq: 1, vi: 'Tuân thủ quy định pháp lý', en: 'Organizations facing compliance issues from government or regulatory authorities.' },
+                { code: 'DIV', group: 'CHALLENGE', freq: 1, vi: 'Khoảng cách thế hệ & Đa dạng', en: 'Workforce is not diverse; management older and unable to connect with young engineers.' },
+                { code: 'TDB', group: 'CHALLENGE', freq: 1, vi: 'Nợ kỹ thuật (Technical Debt)', en: 'Putting a good-enough solution instead of the right solution resulting in issues later.' },
+                { code: 'MON', group: 'CHALLENGE', freq: 1, vi: 'Khó thấy lợi ích tài chính', en: 'Customers/stakeholders not able to see financial benefits.' },
+                { code: 'CST', group: 'CHALLENGE', freq: 3, vi: 'Tùy biến kém / Chọn sai FW', en: 'Poorly customized AT process, bad scaling FW selection, difficult to implement agile.' },
+                { code: 'REQ', group: 'CHALLENGE', freq: 1, vi: 'Yêu cầu mơ hồ, không rõ ràng', en: 'Unclear or improper or vague requirements to work.' }
+            ];
+
+            const factorsGrid = document.getElementById('factors-grid');
+            const factorFilterBtns = document.querySelectorAll('#factor-filters button');
+
+            function renderFactors(group = 'ALL') {
+                const list = group === 'ALL' ? factors : factors.filter(f => f.group === group);
+                factorsGrid.innerHTML = list.map(f => {
+                    const st = f.group === 'DUAL'
+                        ? { top: 'border-t-ms-purple', badge: 'bg-ms-purpleLight text-ms-purple', label: 'Tính hai mặt', text: 'text-ms-purple' }
+                        : f.group === 'SUCCESS'
+                        ? { top: 'border-t-ms-green', badge: 'bg-ms-greenLight text-ms-green', label: 'Thành công', text: 'text-ms-green' }
+                        : { top: 'border-t-ms-orange', badge: 'bg-ms-orangeLight text-ms-orange', label: 'Thách thức', text: 'text-ms-orange' };
+
+                    return `
+                        <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front fluent-card border-t-4 ${st.top} p-4 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-xl text-ms-text">${f.code}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-[2px] ${st.badge}">${st.label}</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-ms-text text-sm leading-snug mb-1.5">${f.vi}</h4>
+                                        <div class="text-[11px] text-ms-textSec flex items-center justify-between">
+                                            <span>Tần suất Fig. 2: <strong class="${st.text}">${f.freq} lần</strong></span>
+                                            <i class="fa-solid fa-rotate text-ms-textTer"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back bg-ms-bgLight border border-ms-borderDark border-t-4 ${st.top} p-4 flex flex-col justify-between shadow-sm">
+                                    <div>
+                                        <div class="text-[10px] font-bold uppercase ${st.text} mb-1">Mô tả gốc (Table 3)</div>
+                                        <p class="text-xs text-ms-text leading-relaxed">${f.en}</p>
+                                    </div>
+                                    <div class="text-[11px] text-ms-textSec border-t border-ms-border pt-2">
+                                        <strong class="text-ms-text">${f.code}</strong> • ${f.vi}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            factorFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    factorFilterBtns.forEach(b => {
+                        b.className = 'px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-white border border-ms-borderDark text-ms-text hover:bg-ms-bg transition';
+                    });
+                    btn.className = 'px-4 py-1.5 rounded-[2px] text-xs sm:text-sm font-semibold bg-ms-blue text-white transition';
+                    renderFactors(btn.dataset.group);
+                });
+            });
+            renderFactors('ALL');
+
+            // 6. Biểu đồ tần suất (Fig. 2)
+            const freqData = [
+                { code: 'MGT', val: 14 }, { code: 'IVS', val: 12 }, { code: 'CCC', val: 11 },
+                { code: 'CUL', val: 10 }, { code: 'BIG', val: 10 }, { code: 'RSC', val: 5 },
+                { code: 'SCL', val: 5 }, { code: 'FBK', val: 3 }, { code: 'CST', val: 3 },
+                { code: 'LOC', val: 2 }, { code: 'SLF', val: 2 }, { code: 'PRG', val: 2 },
+                { code: 'QTY', val: 1 }, { code: 'INT', val: 1 }, { code: 'CPL', val: 1 },
+                { code: 'DIV', val: 1 }, { code: 'TDB', val: 1 }, { code: 'MON', val: 1 }, { code: 'REQ', val: 1 }
+            ];
+            new Chart(document.getElementById('freqChart'), {
+                type: 'bar',
+                data: {
+                    labels: freqData.map(d => d.code),
+                    datasets: [{
+                        label: 'Số lần xuất hiện',
+                        data: freqData.map(d => d.val),
+                        backgroundColor: freqData.map((d, i) => i < 5 ? '#0078D4' : '#C8C6C4'),
+                        borderRadius: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: '#EDEBE9' }, ticks: { color: '#605E5C' } },
+                        y: { grid: { display: false }, ticks: { color: '#323130', font: { size: 10, weight: '600' } } }
+                    }
+                }
+            });
+
+            // 7. Biểu đồ Framework vs Ad-Hoc (Fig. 4)
+            const fwAllData = [
+                { code: 'CUL', fw: 3, nofw: 9 }, { code: 'CCC', fw: 3, nofw: 8 }, { code: 'MGT', fw: 4, nofw: 6 },
+                { code: 'LOC', fw: 1, nofw: 1 }, { code: 'IVS', fw: 3, nofw: 9 }, { code: 'BIG', fw: 3, nofw: 5 },
+                { code: 'RSC', fw: 1, nofw: 4 }, { code: 'FBK', fw: 1, nofw: 2 }, { code: 'SCL', fw: 3, nofw: 2 },
+                { code: 'CST', fw: 0, nofw: 3 }, { code: 'SLF', fw: 2, nofw: 0 }, { code: 'PRG', fw: 1, nofw: 1 },
+                { code: 'QTY', fw: 0, nofw: 1 }, { code: 'INT', fw: 0, nofw: 1 }, { code: 'CPL', fw: 0, nofw: 1 },
+                { code: 'DIV', fw: 1, nofw: 0 }, { code: 'TDB', fw: 0, nofw: 1 }, { code: 'MON', fw: 0, nofw: 1 }, { code: 'REQ', fw: 0, nofw: 1 }
+            ];
+            const fwCompareChart = new Chart(document.getElementById('fwCompareChart'), {
+                type: 'bar',
+                data: {
+                    labels: fwAllData.map(d => d.code),
+                    datasets: [
+                        { label: 'Có Framework (SAFe/Spotify)', data: fwAllData.map(d => d.fw), backgroundColor: '#0078D4', borderRadius: 2 },
+                        { label: 'Không Framework (Ad-Hoc)', data: fwAllData.map(d => d.nofw), backgroundColor: '#D83B01', borderRadius: 2 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { color: '#323130', boxWidth: 12, font: { size: 11 } } } },
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { color: '#323130', font: { size: 10 } } },
+                        y: { stacked: true, grid: { color: '#EDEBE9' }, ticks: { color: '#605E5C' } }
+                    }
+                }
+            });
+            const compareBtns = document.querySelectorAll('#fw-compare-filters button');
+            compareBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    compareBtns.forEach(b => { b.className = 'px-2.5 py-1 rounded-[2px] bg-white border border-ms-borderDark text-ms-text hover:bg-ms-bg transition'; });
+                    btn.className = 'px-2.5 py-1 rounded-[2px] bg-ms-blue text-white transition';
+                    const mode = btn.dataset.mode;
+                    let filtered = fwAllData;
+                    if (mode === 'COMMON') filtered = fwAllData.filter(d => d.fw > 0 && d.nofw > 0);
+                    if (mode === 'NO_FW_ONLY') filtered = fwAllData.filter(d => d.fw === 0 && d.nofw > 0);
+                    if (mode === 'FW_ONLY') filtered = fwAllData.filter(d => d.fw > 0 && d.nofw === 0);
+                    fwCompareChart.data.labels = filtered.map(d => d.code);
+                    fwCompareChart.data.datasets[0].data = filtered.map(d => d.fw);
+                    fwCompareChart.data.datasets[1].data = filtered.map(d => d.nofw);
+                    fwCompareChart.update();
+                });
+            });
+
+            // 8. Phòng thí nghiệm LSAT Risk Lab
+            let labFw = 'SAFE';
+            const labFwBtns = document.querySelectorAll('#lab-fw-selector button');
+            const toggleMgt = document.getElementById('toggle-mgt');
+            const toggleIvs = document.getElementById('toggle-ivs');
+            const toggleCcc = document.getElementById('toggle-ccc');
+            const toggleCul = document.getElementById('toggle-cul');
+
+            function updateLab() {
+                let score = labFw === 'ADHOC' ? 8 : 20;
+                const items = [];
+
+                if (toggleMgt.checked) score += 22;
+                else items.push({ type: 'warn', title: 'Thiếu hỗ trợ Lãnh đạo (MGT — 16.3%)', text: 'Yếu tố phổ biến nhất trong bài báo. Không có cam kết từ quản lý cấp cao, chuyển đổi rất dễ trì trệ.' });
+
+                if (toggleIvs.checked) score += 20;
+                else items.push({ type: 'warn', title: 'Thiếu đầu tư Đào tạo & Hạ tầng (IVS — 14.0%)', text: 'Các nhóm thiếu kỹ năng Agile, coaching và công cụ cần thiết để thích ứng nhanh.' });
+
+                if (toggleCcc.checked) score += 19;
+                else items.push({ type: 'warn', title: 'Rủi ro Giao tiếp & Phối hợp (CCC — 12.8%)', text: 'Các nhóm làm việc rời rạc (silo), khó đồng bộ tiến độ liên phòng ban.' });
+
+                if (toggleCul.checked) score += 19;
+                else items.push({ type: 'warn', title: 'Sức ì Văn hóa tổ chức (CUL — 11.6%)', text: 'Nhân viên chống đối quy trình mới do chưa chuyển đổi tư duy làm việc.' });
+
+                if (labFw === 'ADHOC') {
+                    items.push({ type: 'warn', title: 'Cảnh báo Ad-Hoc (Corollary 2, Fig. 4)', text: 'Không dùng Framework làm gia tăng rủi ro về chất lượng (QTY), tích hợp (INT), tuân thủ (CPL), nợ kỹ thuật (TDB) và yêu cầu mơ hồ (REQ).' });
+                } else {
+                    items.push({ type: 'ok', title: `Lợi thế dùng ${labFw === 'SAFE' ? 'SAFe' : 'Spotify'} Framework`, text: 'Cấu trúc chuẩn hóa giúp giảm nợ kỹ thuật và lỗi tích hợp. Lưu ý chú trọng tính đa dạng nhân sự (DIV) và tùy biến linh hoạt theo LOB.' });
+                }
+
+                if (score === 100) {
+                    items.unshift({ type: 'ok', title: 'Kịch bản lý tưởng!', text: 'Bạn đã kiểm soát tốt Top 4 yếu tố cốt lõi. Hãy tiếp tục lan tỏa Agile sang ngoài bộ phận kỹ thuật (SCL) và đo lường mục tiêu kinh doanh (BIG).' });
+                }
+
+                document.getElementById('lab-score').textContent = `${score}%`;
+                document.getElementById('lab-score-bar').style.width = `${score}%`;
+                const colorClass = score >= 75 ? 'text-ms-green' : score >= 45 ? 'text-ms-blue' : 'text-ms-orange';
+                const barClass = score >= 75 ? 'bg-ms-green' : score >= 45 ? 'bg-ms-blue' : 'bg-ms-orange';
+                document.getElementById('lab-score').className = `text-3xl font-bold ${colorClass}`;
+                document.getElementById('lab-score-bar').className = `h-full transition-all duration-500 ${barClass}`;
+
+                document.getElementById('lab-warnings').innerHTML = items.map(it => {
+                    const st = it.type === 'ok'
+                        ? { box: 'bg-ms-greenLight/60 border-l-ms-green', icon: 'fa-circle-check text-ms-green' }
+                        : { box: 'bg-ms-orangeLight/60 border-l-ms-orange', icon: 'fa-triangle-exclamation text-ms-orange' };
+                    return `
+                        <div class="p-3.5 rounded-[2px] border border-ms-border border-l-4 ${st.box} flex gap-3 items-start">
+                            <i class="fa-solid ${st.icon} mt-0.5"></i>
+                            <div>
+                                <div class="text-sm font-bold text-ms-text">${it.title}</div>
+                                <div class="text-xs text-ms-textSec mt-0.5 leading-relaxed">${it.text}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            labFwBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    labFwBtns.forEach(b => {
+                        b.className = 'px-3 py-2.5 rounded-[2px] border border-ms-borderDark bg-white text-ms-text font-semibold text-xs transition text-center hover:bg-ms-bg';
+                    });
+                    btn.className = 'px-3 py-2.5 rounded-[2px] border-2 border-ms-blue bg-ms-blueLight text-ms-blue font-semibold text-xs transition text-center';
+                    labFw = btn.dataset.fw;
+                    updateLab();
+                });
+            });
+            [toggleMgt, toggleIvs, toggleCcc, toggleCul].forEach(el => el.addEventListener('change', updateLab));
+            updateLab();
+        });
+    </script>
+</body>
+</html>
